@@ -17,3 +17,4 @@
 - Declare each selector only once per component stylesheet. Put its base declarations and all media queries in that one rule; merge repeated media queries for the same selector.
 - Limit SCSS selector nesting that uses `&` to one level. Do not nest BEM child selectors inside another `&` selector.
 - Do not run `npx nuxi build`, `npx nuxi prepare`, or `npx nuxi generate` unless explicitly requested. Use `npm run dev` for a functional check when needed.
+- After implementing or changing a page layout, open `http://localhost:3000/` in a browser and visually compare the result with the current Figma frame. If the browser or local site cannot be opened or inspected, report the specific technical blocker.

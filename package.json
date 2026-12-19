@@ -11,6 +11,7 @@
     "clean": "npx nuxt cleanup --cwd app"
   },
   "dependencies": {
+    "@vueuse/core": "14.4.0",
     "dompurify": "^3.4.12",
     "smooth-scroll": "^16.1.3"
   },

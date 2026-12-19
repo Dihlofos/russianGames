@@ -8,11 +8,12 @@ defineProps({
 const scrolled = ref(false)
 
 function onScroll() {
-  scrolled.value = window.scrollY > 50
+  scrolled.value = window.scrollY > 0
 }
 
 onMounted(() => {
-  window.addEventListener('scroll', onScroll)
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
 })
 
 onUnmounted(() => {
@@ -47,15 +48,17 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   z-index: 1020;
-  background: transparent;
-  transition: padding 250ms ease;
+  background-color: transparent;
+  transition: padding 250ms ease, background-color 250ms ease;
   padding: 2rem 0;
   @media (max-width: $tablet) {
-    background: transparent;
     padding: 0;
   }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
   &--scrolled {
-    background: $festival-blue-300;
+    background-color: $festival-blue-300;
     padding: 1rem 0;
     @media (max-width: $tablet) {
       padding: 0;

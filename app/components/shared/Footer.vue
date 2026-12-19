@@ -8,6 +8,10 @@ defineProps({
 
 <template>
   <footer id="contact" class="footer" aria-label="Контакты и документы">
+    <div class="footer__art" aria-hidden="true">
+      <Image class="footer__pattern" src="/images/pattern.svg" width="700" height="468" />
+    </div>
+
     <Container wide class="footer__container">
       <div class="footer__layout">
         <div class="footer__contacts">
@@ -69,9 +73,16 @@ defineProps({
 </template>
 
 <style lang="scss">
+@use 'sass:color';
+
 .footer {
+  position: relative;
   padding: 12rem 0 8rem;
-  background: $blue-900;
+  background: linear-gradient(
+    75deg,
+    color.mix($festival-blue-200, $festival-blue-300, 25%),
+    color.mix($festival-blue-200, $festival-blue-300, 75%)
+  );
 
   @media (max-width: $tablet) {
     padding: 9rem 0 8rem;
@@ -80,7 +91,28 @@ defineProps({
   @media (max-width: $mobile) {
     padding: 7rem 0 6.4rem;
   }
+  &__art {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  &__pattern {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 70rem;
+    height: auto;
+    max-width: none;
+    transform: translateY(-50%);
+
+    @media (max-width: $mobile) {
+      width: min(42rem, 100%);
+    }
+  }
   &__container.container {
+    position: relative;
+
     @media (max-width: $laptop) {
       width: 100%;
       min-width: 0;

@@ -48,7 +48,6 @@ defineProps({ map: { type: Object, required: true } })
   padding-top: 26.9rem;
   background: $festival-blue-300;
   color: $white;
-  padding-bottom: 20rem;
 
   @media (max-width: $tablet) {
     padding-top: 12rem;
@@ -240,6 +239,7 @@ defineProps({ map: { type: Object, required: true } })
 
   @media (max-width: $tablet) {
     margin-top: 1.6rem;
+    padding-bottom: clamp(14rem, 41vw, 45rem);
   }
 }
 

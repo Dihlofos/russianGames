@@ -1,7 +1,6 @@
 <script setup>
 import { ref } from 'vue'
 import Image from '~/components/ui/Image.vue'
-import Title from '~/components/ui/Title.vue'
 
 const props = defineProps({
   title: { type: String, required: true },
@@ -9,8 +8,8 @@ const props = defineProps({
   images: {
     type: Object,
     default: () => ({
-      decorLeft: '/images/faq/decor-left.svg',
-      decorRight: '/images/faq/decor-right.svg',
+      decorLeft: '/images/faq/decor-left.png',
+      decorRight: '/images/faq/decor-right.png',
       arrowDown: '/images/faq/arrow-down.svg',
       arrowUp: '/images/faq/arrow-up.svg',
     }),
@@ -31,32 +30,21 @@ function isOpen(index) {
 
 <template>
   <section id="faq" class="faq" aria-labelledby="faq-title">
+    <div class="faq__art" aria-hidden="true">
+      <Image class="faq__decor faq__decor--left" :src="props.images.decorLeft" width="1069" height="753" />
+      <Image class="faq__decor faq__decor--right" :src="props.images.decorRight" width="1244" height="1318" />
+    </div>
+
     <Container wide class="faq__container">
       <div class="faq__inner">
-        <div aria-hidden="true">
-          <Image
-            class="faq__decor faq__decor--left"
-            :src="props.images.decorLeft"
-            :width="1539"
-            :height="1539"
-          />
-          <Image
-            class="faq__decor faq__decor--right"
-            :src="props.images.decorRight"
-            :width="213"
-            :height="468"
-          />
-        </div>
-
         <div class="faq__content-wrap">
-          <Title id="faq-title" compact white>{{ props.title }}</Title>
+          <h2 id="faq-title" class="faq__title">{{ props.title }}</h2>
 
           <div class="faq__accordion">
             <article
               v-for="(item, index) in props.items"
               :key="item.question"
               class="faq__item"
-              :class="{ 'faq__item--open': isOpen(index) }"
             >
               <button
                 :id="`faq-question-${index}`"
@@ -84,7 +72,7 @@ function isOpen(index) {
                 role="region"
                 :aria-labelledby="`faq-question-${index}`"
               >
-                <p v-if="typeof item.answer === 'string'">{{ item.answer }}</p>
+                <p v-if="!item.answer || typeof item.answer === 'string'">{{ item.answer || 'Ответ уточняется.' }}</p>
                 <p v-else>
                   <template v-for="(part, partIndex) in item.answer" :key="partIndex">
                     <a
@@ -111,8 +99,16 @@ function isOpen(index) {
 .faq {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
-  background: $festival-blue-200;
+  z-index: 1;
+  background: $festival-red-200;
+
+  &__art {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(-30.8rem 0 0);
+    pointer-events: none;
+  }
+
   &__container {
     position: relative;
     z-index: 1;
@@ -132,9 +128,7 @@ function isOpen(index) {
     }
   }
   &__inner {
-    position: relative;
-    padding: 9.6rem 0 12rem;
-    border-top: 0.1rem solid $festival-blue-200;
+    padding: 10rem 0;
     @media (max-width: $tablet) {
       padding: 9rem 0 11rem;
     }
@@ -144,10 +138,11 @@ function isOpen(index) {
   }
   &__content-wrap {
     position: relative;
-    z-index: 1;
     display: flex;
     flex-direction: column;
     gap: 4.4rem;
+    max-width: 99.6rem;
+    margin-inline: auto;
     @media (max-width: $tablet) {
       gap: 4rem;
     }
@@ -155,33 +150,57 @@ function isOpen(index) {
       gap: 3.2rem;
     }
   }
+  &__title {
+    margin: 0;
+    color: $white;
+    font: 900 4rem/1.1 $xmind;
+    text-transform: uppercase;
+
+    @media (max-width: $mobile) {
+      font-size: 3.2rem;
+    }
+  }
   &__accordion {
     padding: 0.4rem 4rem;
-    border: 0.1rem solid rgba($white, 0.28);
-    border-radius: 2rem;
-    background: $blue-50;
+    border-radius: 1.2rem;
+    background: $white;
     @media (max-width: $tablet) {
       padding: 0.4rem 2.8rem;
     }
     @media (max-width: $mobile) {
       padding: 0.4rem 1.8rem;
-      border-radius: 1.6rem;
     }
   }
   &__item {
-    border-bottom: 0.1rem solid rgba($white, 0.28);
-    &:last-child {
-      border-bottom: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 2.4rem 0;
+
+    &:not(:last-child)::after {
+      position: absolute;
+      inset: auto 0 0;
+      height: 0.1rem;
+      background: $festival-blue-100;
+      content: '';
+    }
+
+    @media (max-width: $tablet) {
+      padding-block: 2rem;
+    }
+
+    @media (max-width: $mobile) {
+      padding-block: 1.8rem;
     }
   }
   &__toggler {
-    position: relative;
     display: flex;
     width: 100%;
-    min-height: 8.6rem;
     align-items: center;
-    box-sizing: border-box;
-    padding: 2.4rem 5.8rem 2.4rem 0;
+    justify-content: space-between;
+    gap: 1.6rem;
+    padding: 0;
     border: 0;
     background: transparent;
     color: $festival-blue-200;
@@ -191,58 +210,53 @@ function isOpen(index) {
       outline: 0.2rem solid $festival-blue-200;
       outline-offset: 0.2rem;
     }
-    @media (max-width: $tablet) {
-      min-height: 7.8rem;
-      padding: 2rem 5.8rem 2rem 0;
-    }
-    @media (max-width: $mobile) {
-      min-height: 6.8rem;
-      padding: 1.8rem 4.4rem 1.8rem 0;
-    }
   }
   &__question {
     display: block;
     flex: 1 1 auto;
+    min-width: 0;
     max-width: 69rem;
     font-family: $finlandica-text;
     font-size: 2.4rem;
     font-weight: 600;
     letter-spacing: -0.026rem;
-    line-height: 1.05;
+    line-height: 2.5rem;
+    overflow-wrap: anywhere;
     @media (max-width: $tablet) {
       font-size: 2rem;
+      line-height: 1.1;
     }
     @media (max-width: $mobile) {
       font-size: 1.8rem;
     }
   }
   &__icon {
-    position: absolute;
-    top: 50%;
-    right: 0;
     display: inline-flex;
+    flex-shrink: 0;
     width: 3.8rem;
     height: 3.8rem;
     align-items: center;
     justify-content: center;
-    transform: translateY(-50%);
-    img {
-      display: block;
-      width: 3.8rem;
-      height: 3.8rem;
+    border-radius: 50%;
+    background: $yellow-200;
+
+    @media (max-width: $mobile) {
+      width: 3.2rem;
+      height: 3.2rem;
     }
   }
+  &__icon img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
   &__answer {
-    position: relative;
-    z-index: 1;
-    padding: 0 0 2rem;
-    color: $blue-900;
+    max-width: 80rem;
+    color: $ink;
     font-family: $finlandica-text;
     font-size: 1.6rem;
     font-weight: 500;
     line-height: 1.3;
-    margin-top: -2rem;
-    padding-right: 27rem;
     p {
       margin: 0;
     }
@@ -251,54 +265,46 @@ function isOpen(index) {
       text-decoration: underline;
       text-underline-offset: 0.2rem;
     }
-
-    @media (max-width: $tablet) {
-      padding-right: 5rem;
-    }
-    @media (max-width: $mobile) {
-      margin-top: -1.4rem;
-      padding-bottom: 1.8rem;
-      font-size: 1.6rem;
-      padding-right: 0;
-    }
   }
   &__decor {
     position: absolute;
-    z-index: 0;
     max-width: none;
     height: auto;
-    pointer-events: none;
     user-select: none;
+  }
 
-    &--left {
-      right: calc(50% + 21.5rem);
-      bottom: -102.9rem;
-      width: 153.9rem;
+  &__decor--left {
+    bottom: 0;
+    left: calc(50% - 112.6rem);
+    width: 106.9rem;
 
-      @media (max-width: $tablet) {
-        right: calc(50% + 10rem);
-      }
+    @media (max-width: $tablet) {
+      left: -7rem;
+      width: min(65rem, 88%);
     }
 
-    &--right {
-      top: 3.9rem;
-      left: calc(50% + 49.3rem);
-      width: 21.3rem;
-
-      @media (max-width: $tablet) {
-        left: calc(50% + 24rem);
-      }
-
-      @media (max-width: $mobile) {
-        left: calc(50% + 10rem);
-      }
+    @media (max-width: $mobile) {
+      width: min(40rem, 95%);
     }
   }
-  &__icon,
-    &__icon img {
+
+  &__decor--right {
+    top: -30.8rem;
+    left: calc(50% + 14.2rem);
+    width: 124.4rem;
+
+    @media (max-width: $tablet) {
+      top: -18rem;
+      right: -17rem;
+      left: auto;
+      width: min(82rem, 90%);
+    }
+
     @media (max-width: $mobile) {
-      width: 3.2rem;
-      height: 3.2rem;
+      top: -8rem;
+      right: -16rem;
+      width: min(62rem, 108%);
+      opacity: 0.65;
     }
   }
 }
