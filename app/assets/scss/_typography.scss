@@ -1,0 +1,79 @@
+// ══════════════════════════════════════════════════════════
+// @font-face — self-hosted project fonts
+// ══════════════════════════════════════════════════════════
+
+@font-face {
+  font-family: "Xmind";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+  src: url("../fonts/Xmind-Bold.woff2") format("woff2"),
+    url("../fonts/Xmind-Bold.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Xmind";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 900;
+  src: url("../fonts/Xmind-Black.woff2") format("woff2"),
+    url("../fonts/Xmind-Black.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Xmind";
+  font-display: swap;
+  font-style: italic;
+  font-weight: 700;
+  src: url("../fonts/Xmind-BoldItalic.woff2") format("woff2"),
+    url("../fonts/Xmind-BoldItalic.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Xmind";
+  font-display: swap;
+  font-style: italic;
+  font-weight: 900;
+  src: url("../fonts/Xmind-BlackItalic.woff2") format("woff2"),
+    url("../fonts/Xmind-BlackItalic.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Finlandica Text";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 500;
+  src: local("Finlandica Text Medium"),
+    url("../fonts/FinlandicaText-Medium.woff2") format("woff2"),
+    url("../fonts/FinlandicaText-Medium.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Finlandica Text";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 600;
+  src: local("Finlandica Text SemiBold"),
+    url("../fonts/FinlandicaText-SemiBold.woff2") format("woff2"),
+    url("../fonts/FinlandicaText-SemiBold.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Finlandica Text";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+  src: local("Finlandica Text Bold"),
+    url("../fonts/FinlandicaText-Bold.woff2") format("woff2"),
+    url("../fonts/FinlandicaText-Bold.woff") format("woff");
+}
+
+@font-face {
+  font-family: "Golos Text";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 500;
+  src: local("Golos Text Medium"),
+    url("../fonts/GolosText-Medium.woff2") format("woff2"),
+    url("../fonts/GolosText-Medium.woff") format("woff");
+}
