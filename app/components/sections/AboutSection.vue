@@ -54,6 +54,10 @@ defineProps({ about: { type: Object, required: true } })
   width: 168rem;
   height: auto;
   pointer-events: none;
+
+  @media (max-width: $mobile) {
+    display: none;
+  }
 }
 
 .about__content {
@@ -166,6 +170,11 @@ defineProps({ about: { type: Object, required: true } })
   font: 700 3.2rem/1.1 $xmind;
   letter-spacing: -0.005em;
   text-transform: uppercase;
+
+  @media (max-width: $mobile) {
+    font-size: 2.8rem;
+    padding-right: 4rem;
+  }
 }
 
 .about__card-description {

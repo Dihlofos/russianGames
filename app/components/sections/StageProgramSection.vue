@@ -75,6 +75,7 @@ const decorWidths = [19.8, 14.7, 19, 19.6, 28.8, 12.6, 28.8]
 
   @media (max-width: $mobile) {
     top: -8rem;
+    overflow: visible;
   }
 }
 
@@ -157,6 +158,10 @@ const decorWidths = [19.8, 14.7, 19, 19.6, 28.8, 12.6, 28.8]
   @media (max-width: $tablet) {
     max-width: 59.2rem;
   }
+
+  @media (max-width: $mobile) {
+    gap: 1.2rem;
+  }
 }
 
 .stage-program__card {
@@ -175,6 +180,14 @@ const decorWidths = [19.8, 14.7, 19, 19.6, 28.8, 12.6, 28.8]
 
   @media (max-width: $tablet) {
     flex-basis: min(100%, 28.8rem);
+  }
+
+  @media (max-width: $mobile) {
+    flex-basis: calc((100% - 1.2rem) / 2);
+    min-width: 0;
+    min-height: 14rem;
+    padding: 1.4rem 0.8rem;
+    border-radius: 1.6rem;
   }
 }
 
@@ -208,20 +221,35 @@ const decorWidths = [19.8, 14.7, 19, 19.6, 28.8, 12.6, 28.8]
   top: 0;
   right: 0;
   max-width: none;
+
+  @media (max-width: $mobile) {
+    max-width: 100%;
+  }
 }
 
 .stage-program__time {
   margin: 0;
   font: 700 1.8rem/1.1 $finlandica-text;
   white-space: nowrap;
+
+  @media (max-width: $mobile) {
+    font-size: 1.4rem;
+  }
 }
 
 .stage-program__event {
   margin: 0;
   font: 700 2.4rem/1.05 $xmind;
+
+  @media (max-width: $mobile) {
+    font-size: 1.5rem;
+    overflow-wrap: anywhere;
+  }
 }
 
 .stage-program__event--compact {
-  font-size: 2.3rem;
+  @media (width > $mobile) {
+    font-size: 2.3rem;
+  }
 }
 </style>

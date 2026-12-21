@@ -61,6 +61,7 @@ onUnmounted(() => {
     background-color: $festival-blue-300;
     padding: 1rem 0;
     @media (max-width: $tablet) {
+      background-color: transparent;
       padding: 0;
       backdrop-filter: none;
       box-shadow: none;

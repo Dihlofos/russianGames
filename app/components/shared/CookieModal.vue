@@ -48,8 +48,8 @@ function accept() {
   display: flex;
   align-items: flex-start;
   gap: 1.2rem;
-  width: min(48.6rem, calc(100% - 2 * var(--cookie-modal-gutter)));
-  padding: 1.6rem 2rem;
+  width: min(39.4rem, calc(100% - 2 * var(--cookie-modal-gutter)));
+  padding: 1.4rem 1.6rem;
   background-color: $white;
   border-radius: 1rem;
   box-shadow: 0 0.4rem 0.4rem rgba($black, 0.16);
@@ -77,7 +77,7 @@ function accept() {
     padding: 0 1.6rem;
     border: none;
     border-radius: 3rem;
-    background-color: $festival-blue-200;
+    background-color: $festival-red-100;
     color: $white;
     font-family: $finlandica-text;
     font-size: 1.4rem;
@@ -94,7 +94,7 @@ function accept() {
     flex: 1;
     min-width: 0;
     margin: 0;
-    color: $ink;
+    color: $festival-blue-300;
     font-family: $finlandica-text;
     font-size: 1rem;
     font-weight: 500;

@@ -241,6 +241,10 @@ defineProps({ map: { type: Object, required: true } })
     margin-top: 1.6rem;
     padding-bottom: clamp(14rem, 41vw, 45rem);
   }
+
+  @media (max-width: $mobile) {
+    // display: none;
+  }
 }
 
 .festival-map__ribbon-image {
@@ -252,5 +256,13 @@ defineProps({ map: { type: Object, required: true } })
   z-index: 1;
   max-width: none;
   height: auto;
+
+  @media (max-width: $tablet) {
+    width: 158%;
+  }
+
+  @media (max-width: $mobile) {
+    width: 191%;
+  }
 }
 </style>

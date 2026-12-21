@@ -93,7 +93,7 @@ defineProps({ hero: { type: Object, required: true } })
   @media (max-width: $mobile) {
     width: 44rem;
     left: 65%;
-    top: 15rem;
+    top: 27rem;
   }
 }
 .hero__intro {
@@ -172,6 +172,10 @@ defineProps({ hero: { type: Object, required: true } })
   margin: 0;
   font: 700 2.4rem/1.2 $xmind;
   text-transform: uppercase;
+
+  @media (max-width: $mobile) {
+    max-width: 22rem;
+  }
 }
 .hero__portal {
   margin: 2.4rem 0 0;

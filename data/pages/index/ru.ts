@@ -100,7 +100,7 @@ export default {
     events: [
       { start: '12:00', title: 'Открытие фестиваля', artwork: 1 },
       { start: '12:15', end: '12:45', title: 'Квиз с гостями', artwork: 2 },
-      { start: '12:45', end: '13:30', title: 'Иммерсивная программа «Русский\u00a0праздник»', artwork: 3 },
+      { start: '12:45', end: '13:30', title: 'Иммерсивная программа «Русский праздник»', artwork: 3 },
       { start: '13:45', end: '14:30', title: 'Квиз с гостями', artwork: 4 },
       { start: '14:30', end: '15:15', title: 'Icegergert', artwork: 5 },
       { start: '15:15', end: '15:45', title: 'Квиз с гостями и\u00a0награждение участников соревнований', artwork: 6 },
