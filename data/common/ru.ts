@@ -38,18 +38,22 @@ export default {
       { label: 'Rutube', icon: '/images/icons/rutube.svg', href: 'https://rutube.ru/channel/24673075' },
       { label: 'MAX', icon: '/images/icons/max.svg', href: 'https://max.ru/MoscowSport' },
     ],
-    docs: [
-      { href: '/docs/reject_child.pdf', label: 'Согласие родителей на участие несовершеннолетнего' },
-      { href: '/docs/reject.pdf', label: 'Согласие на участие и обработку персональных данных' },
-      { href: '/docs/policy.pdf', label: 'Политика конфиденциальности' },
-    ],
+  },
+  docs: {
+    parentalConsent: { href: '/docs/reject_child.pdf', label: 'Согласие родителей на участие несовершеннолетнего' },
+    participationConsent: { href: '/docs/reject.pdf', label: 'Согласие на участие и обработку персональных данных' },
+    privacyPolicy: {
+      href: '/docs/policy2.pdf',
+      label: 'Политика конфиденциальности',
+      cookieLinkLabel: 'условиями обработки cookie-файлов',
+    },
   },
   ui: {
     languageSwitcher: 'Выбор языка',
     menu: 'Меню',
     openMenu: 'Открыть меню',
     closeMenu: 'Закрыть меню',
-    cookieMessage: 'Продолжая пользоваться сайтом, вы соглашаетесь с\u00a0условиями обработки cookie-файлов. Это необходимо для качественной работы сайта. Если\u00a0вы\u00a0не\u00a0согласны, то\u00a0установите специальные настройки в\u00a0браузере.',
+    cookieMessage: 'Продолжая пользоваться сайтом, вы соглашаетесь с\u00a0{policyLink}. Это необходимо для качественной работы сайта. Если\u00a0вы\u00a0не\u00a0согласны, то\u00a0установите специальные настройки в\u00a0браузере.',
     cookieAccept: 'Ок',
   },
 }

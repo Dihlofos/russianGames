@@ -2,12 +2,13 @@
 import { useLocaleData } from '~/composables/useLocale'
 
 const localeData = useLocaleData()
+const common = computed(() => localeData.value.common)
 </script>
 
 <template>
   <main class="dummy-layout">
     <slot />
-    <CookieModal :ui="localeData.common.ui" />
+    <CookieModal :ui="common.ui" :privacy-policy="common.docs.privacyPolicy" />
   </main>
 </template>
 

@@ -3,6 +3,7 @@ import Image from '~/components/ui/Image.vue'
 
 defineProps({
   footerData: { type: Object, required: true },
+  docs: { type: Object, required: true },
 })
 </script>
 
@@ -49,7 +50,7 @@ defineProps({
         <div class="footer__documents">
           <h2 class="footer__documents-title">Документы</h2>
           <ul class="footer__document-list">
-            <li v-for="doc in footerData.docs" :key="doc.href" class="footer__document-item">
+            <li v-for="(doc, id) in docs" :key="id" class="footer__document-item">
               <a class="footer__document-link" :href="doc.href" target="_blank" rel="noopener noreferrer">
                 <span class="footer__document-icon" aria-hidden="true">
                   <Image src="/images/doc.svg" alt="" :width="18" :height="18" />

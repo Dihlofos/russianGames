@@ -9,8 +9,8 @@ const common = computed(() => localeData.value.common)
   <div class="page">
     <Header :navigation="common.navigation" :ui="common.ui" :hero="localeData.pages.index.hero" />
     <slot />
-    <Footer :footer-data="common.footer" />
-    <CookieModal :ui="common.ui" />
+    <Footer :footer-data="common.footer" :docs="common.docs" />
+    <CookieModal :ui="common.ui" :privacy-policy="common.docs.privacyPolicy" />
   </div>
 </template>
 

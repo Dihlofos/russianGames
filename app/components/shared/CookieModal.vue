@@ -3,12 +3,12 @@ import { computed, ref, onMounted } from 'vue'
 
 const props = defineProps({
   ui: { type: Object, required: true },
+  privacyPolicy: { type: Object, required: true },
 })
 const STORAGE_KEY = 'cookie-modal-shown'
-const POLICY_LINK_TEXT = 'условиями обработки cookie-файлов'
 
 const isVisible = ref(false)
-const messageParts = computed(() => props.ui.cookieMessage.split(POLICY_LINK_TEXT))
+const messageParts = computed(() => props.ui.cookieMessage.split('{policyLink}'))
 
 onMounted(() => {
   if (!localStorage.getItem(STORAGE_KEY)) {
@@ -26,10 +26,10 @@ function accept() {
   <div v-show="isVisible" class="cookie-modal">
     <p class="cookie-modal__text">{{ messageParts[0] }}<a
       class="cookie-modal__link"
-      href="/docs/policy.pdf"
+      :href="privacyPolicy.href"
       target="_blank"
       rel="noopener noreferrer"
-    >{{ POLICY_LINK_TEXT }}</a>{{ messageParts[1] }}</p>
+    >{{ privacyPolicy.cookieLinkLabel }}</a>{{ messageParts[1] }}</p>
 
     <button class="cookie-modal__close" type="button" @click="accept">
       {{ ui.cookieAccept }}
