@@ -1,4 +1,5 @@
 <script setup>
+import Button from '~/components/ui/Button.vue'
 import Container from '~/components/ui/Container.vue'
 import Image from '~/components/ui/Image.vue'
 
@@ -31,6 +32,15 @@ defineProps({ relay: { type: Object, required: true } })
           <li v-for="craft in relay.crafts.items" :key="craft.title" class="relay__craft">
             <h3 class="relay__craft-title">{{ craft.title }}</h3>
             <p class="relay__description">{{ craft.description }}</p>
+            <Button
+              v-if="craft.registrationUrl !== undefined"
+              class="relay__registration"
+              variant="relay"
+              :to="craft.registrationUrl"
+              :disabled="!craft.registrationUrl"
+            >
+              Регистрация
+            </Button>
           </li>
         </ul>
       </div>
@@ -277,6 +287,24 @@ defineProps({ relay: { type: Object, required: true } })
 
   @media (max-width: $mobile) {
     font-size: 2rem;
+  }
+}
+</style>
+
+<style lang="scss" scoped>
+.relay__registration {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 1.2rem 2.3rem;
+  border: 0;
+  border-radius: 1.2rem;
+  background: $yellow-200;
+  color: $white;
+  font: 600 1.6rem/1.2 $finlandica-text;
+  text-decoration: none;
+
+  &:disabled {
+    opacity: 1;
   }
 }
 </style>
