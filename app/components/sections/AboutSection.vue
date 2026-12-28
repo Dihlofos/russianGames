@@ -22,8 +22,15 @@ defineProps({ about: { type: Object, required: true } })
               class="about__card"
               :class="{ 'about__card--orange': card.tone === 'orange' }"
             >
-              <Image class="about__card-decor" :src="card.decor" alt="" />
-              <h3 class="about__card-title">{{ card.title }}</h3>
+              <Image
+                class="about__card-decor"
+                :class="{ 'about__card-decor--offset': card.compactTitle }"
+                :src="card.decor"
+                alt=""
+              />
+              <h3 class="about__card-title" :class="{ 'about__card-title--compact': card.compactTitle }">
+                {{ card.title }}
+              </h3>
               <p class="about__card-description">{{ card.description }}</p>
             </li>
           </ul>
@@ -157,6 +164,10 @@ defineProps({ about: { type: Object, required: true } })
   max-height: 100%;
   pointer-events: none;
 
+  &--offset {
+    right: -4rem;
+  }
+
   @media (min-width: $tablet) and (max-width: $laptop) {
     scale: 0.8;
     transform-origin: top right;
@@ -170,6 +181,15 @@ defineProps({ about: { type: Object, required: true } })
   font: 700 3.2rem/1.1 $xmind;
   letter-spacing: -0.005em;
   text-transform: uppercase;
+
+  &--compact {
+    font-size: 1.9rem;
+    overflow-wrap: anywhere;
+
+    @media (width > $tablet) and (max-width: $laptop) {
+      font-size: 1.7rem;
+    }
+  }
 
   @media (max-width: $mobile) {
     font-size: 2.8rem;

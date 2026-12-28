@@ -17,7 +17,7 @@ defineProps({ map: { type: Object, required: true } })
         <h2 id="map-title" class="festival-map__title">{{ map.title }}</h2>
         <p class="festival-map__address">{{ map.venue }}<br />{{ map.address }}</p>
         <div class="festival-map__links">
-          <a v-for="link in map.links" :key="link.label" class="festival-map__link" :href="link.href">
+          <a v-for="link in map.links" :key="link.label" class="festival-map__link" :href="link.href" target="_blank">
             {{ link.label }}
           </a>
         </div>

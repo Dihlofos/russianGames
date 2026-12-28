@@ -36,8 +36,16 @@ defineProps({ hero: { type: Object, required: true } })
           </p>
         </div>
         <div class="hero__entry">
-          <a v-if="hero.program.href" class="hero__action" :href="hero.program.href" v-anchor>{{ hero.program.label }}</a>
-          <button v-else class="hero__action" type="button" disabled>{{ hero.program.label }}</button>
+          <a
+            v-if="hero.registration.href"
+            class="hero__action"
+            :href="hero.registration.href"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ hero.registration.label }}
+          </a>
+          <button v-else class="hero__action" type="button" disabled>{{ hero.registration.label }}</button>
           <div class="hero__terms"><span>{{ hero.admission }}</span><span>{{ hero.age }}</span></div>
         </div>
       </div>

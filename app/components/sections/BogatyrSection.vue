@@ -1,5 +1,4 @@
 <script setup>
-import Button from '~/components/ui/Button.vue'
 import Container from '~/components/ui/Container.vue'
 import Image from '~/components/ui/Image.vue'
 
@@ -33,14 +32,6 @@ defineProps({ bogatyr: { type: Object, required: true } })
           <p v-for="paragraph in bogatyr.show.description" :key="paragraph" class="bogatyr__description">
             {{ paragraph }}
           </p>
-          <Button
-            class="bogatyr__registration"
-            variant="bogatyr"
-            :to="bogatyr.show.registrationUrl"
-            :disabled="!bogatyr.show.registrationUrl"
-          >
-            {{ bogatyr.show.registrationLabel }}
-          </Button>
         </div>
       </article>
     </Container>
@@ -226,6 +217,7 @@ defineProps({ bogatyr: { type: Object, required: true } })
   position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: flex-start;
   width: min(58.8rem, 52%);
   gap: 1rem;
@@ -237,28 +229,6 @@ defineProps({ bogatyr: { type: Object, required: true } })
 
   @media (max-width: $mobile) {
     padding: 2rem;
-  }
-}
-</style>
-
-<style lang="scss" scoped>
-.bogatyr__registration {
-  margin-top: auto;
-  padding: 1.6rem 2.8rem;
-  border: 0;
-  border-radius: 1.3rem;
-  background: $yellow-200;
-  color: $white;
-  font: 700 1.6rem/1.1 $finlandica-text;
-  text-decoration: none;
-  text-transform: uppercase;
-
-  &:disabled {
-    opacity: 1;
-  }
-
-  @media (max-width: $tablet) {
-    margin-top: 1.4rem;
   }
 }
 </style>

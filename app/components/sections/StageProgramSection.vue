@@ -22,7 +22,6 @@ const decorWidths = [19.8, 14.7, 19, 19.6, 28.8, 12.6, 28.8]
           v-for="event in program.events"
           :key="event.start"
           class="stage-program__card"
-          :class="{ 'stage-program__card--featured': event.artwork === 7 }"
         >
           <div class="stage-program__card-art" aria-hidden="true">
             <Image
@@ -30,6 +29,11 @@ const decorWidths = [19.8, 14.7, 19, 19.6, 28.8, 12.6, 28.8]
               :src="`/images/scene/box-bg${event.artwork}.png`"
               width="288"
               height="198"
+            />
+            <span
+              v-if="event.artwork === 5 || event.artwork === 7"
+              class="stage-program__shade"
+              :class="{ 'stage-program__shade--subtle': event.artwork === 7 }"
             />
             <Image
               class="stage-program__card-decor"
@@ -198,13 +202,15 @@ const decorWidths = [19.8, 14.7, 19, 19.6, 28.8, 12.6, 28.8]
   pointer-events: none;
 }
 
-.stage-program__card--featured::before {
+.stage-program__shade {
   position: absolute;
-  z-index: -1;
   inset: auto 0 0;
   height: 9.1rem;
-  background: linear-gradient(to bottom, transparent 7.539%, rgba($blue-stage-overlay, 0.18));
-  content: '';
+  background: linear-gradient(to bottom, rgba($blue-stage-overlay, 0) 7.539%, $blue-stage-overlay);
+}
+
+.stage-program__shade--subtle {
+  background: linear-gradient(to bottom, rgba($blue-stage-overlay, 0) 7.539%, rgba($blue-stage-overlay, 0.18));
 }
 
 .stage-program__card-background {

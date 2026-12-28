@@ -1,5 +1,4 @@
 <script setup>
-import Button from '~/components/ui/Button.vue'
 import Container from '~/components/ui/Container.vue'
 import Image from '~/components/ui/Image.vue'
 
@@ -23,14 +22,6 @@ defineProps({ relay: { type: Object, required: true } })
             <h3 class="relay__card-title">{{ activity.title }}</h3>
             <p class="relay__description">{{ activity.description }}</p>
           </div>
-          <Button
-            class="relay__registration"
-            variant="relay"
-            :to="activity.registrationUrl"
-            :disabled="!activity.registrationUrl"
-          >
-            {{ relay.registrationLabel }}
-          </Button>
         </li>
       </ul>
 
@@ -87,7 +78,7 @@ defineProps({ relay: { type: Object, required: true } })
 
 .relay__stars-mid {
   position: absolute;
-  top: 37.9rem;
+  top: 34.6rem;
   left: max(0rem, calc(50% - 49.9rem));
   width: 25.4rem;
   height: auto;
@@ -191,15 +182,15 @@ defineProps({ relay: { type: Object, required: true } })
 .relay__card {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: flex-start;
-  min-height: 22.1rem;
-  gap: 1.6rem;
+  min-height: 16rem;
   padding: 2.4rem 2rem 2rem;
   border-radius: 1.2rem;
   background: $festival-blue-100;
 
   @media (max-width: $mobile) {
-    min-height: 18rem;
+    min-height: 0;
     padding: 2rem;
   }
 }
@@ -286,23 +277,6 @@ defineProps({ relay: { type: Object, required: true } })
 
   @media (max-width: $mobile) {
     font-size: 2rem;
-  }
-}
-</style>
-
-<style lang="scss" scoped>
-.relay__registration {
-  margin-top: auto;
-  padding: 1.2rem 2.3rem;
-  border: 0;
-  border-radius: 1.2rem;
-  background: $white;
-  color: $yellow-200;
-  font: 600 1.6rem/1.2 $finlandica-text;
-  text-decoration: none;
-
-  &:disabled {
-    opacity: 1;
   }
 }
 </style>
