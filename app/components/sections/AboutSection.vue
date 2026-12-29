@@ -182,6 +182,11 @@ defineProps({ about: { type: Object, required: true } })
   letter-spacing: -0.005em;
   text-transform: uppercase;
 
+  @media (max-width: $mobile) {
+    font-size: 2.8rem;
+    padding-right: 4rem;
+  }
+
   &--compact {
     font-size: 1.9rem;
     overflow-wrap: anywhere;
@@ -189,11 +194,11 @@ defineProps({ about: { type: Object, required: true } })
     @media (width > $tablet) and (max-width: $laptop) {
       font-size: 1.7rem;
     }
-  }
 
-  @media (max-width: $mobile) {
-    font-size: 2.8rem;
-    padding-right: 4rem;
+    @media (max-width: $mobile) {
+      font-size: 1.8rem;
+      padding-right: 0rem;
+    }
   }
 }
 
