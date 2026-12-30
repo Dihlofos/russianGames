@@ -289,12 +289,12 @@ function isOpen(index) {
   }
 
   &__decor--right {
-    top: -30.8rem;
+    top: -11rem;
     left: calc(50% + 14.2rem);
     width: 124.4rem;
 
     @media (max-width: $tablet) {
-      top: -18rem;
+      top: -8rem;
       right: -17rem;
       left: auto;
       width: min(82rem, 90%);

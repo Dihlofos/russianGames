@@ -37,6 +37,8 @@ defineProps({ relay: { type: Object, required: true } })
               class="relay__registration"
               variant="relay"
               :to="craft.registrationUrl"
+              target="_blank"
+              rel="noopener noreferrer"
               :disabled="!craft.registrationUrl"
             >
               Регистрация

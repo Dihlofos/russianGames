@@ -32,7 +32,7 @@ defineProps({ hero: { type: Object, required: true } })
         <div>
           <p class="hero__description">{{ hero.description }}</p>
           <p class="hero__portal">
-            {{ hero.portal.prefix }}&nbsp;<a class="hero__portal-link" :href="hero.portal.href">{{ hero.portal.label }}</a>
+            {{ hero.portal.prefix }}&nbsp;<a class="hero__portal-link" :href="hero.portal.href" target="_blank" rel="noopener noreferrer">{{ hero.portal.label }}</a>
           </p>
         </div>
         <div class="hero__entry">

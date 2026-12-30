@@ -8,6 +8,10 @@
 - Define all stylesheet color values in `app/assets/scss/_variables.scss` and reuse those SCSS variables throughout the app, including in component styles, gradients, borders, and shadows. Derive translucent colors from the shared variables. Do not declare color literals or local color variables in components.
 - Write CSS lengths and font sizes in `rem` using `1px = 0.1rem` for design values. `border-radius` may follow the source design's unit.
 - Viewport size breakpoints are an exception to the `rem` rule. Define them in `px` in `app/assets/scss/_breakpoints.scss` and reference the named SCSS variables in media queries. Reuse existing variables for matching thresholds.
+- All links to third-party websites must open in a new tab. Always set target="_blank" and rel="noopener noreferrer" on external links, including linked logos and buttons.
+- Keep each section's data under its own page data key. Never borrow data from another section or share a constant across separate sections just because their content matches.
+- Extract a shared component only when the blocks use the same markup and layout and can reuse that component as-is. In that case, common data may live with the shared component.
+- When layouts differ, duplicate the data in each section's own configuration. These small landing pages often need independent edits to similar blocks.
 - When adjusting a component's layout, keep its styles inside that component where possible. Avoid overriding child component styles from a parent; do so only when it is absolutely necessary.
 - Use normal document flow for simple blocks that follow one another and Flexbox when they need alignment or spacing. Reserve CSS Grid for complex two-dimensional layouts.
 - Name page-section components whose root element is `<section>` with the `*Section.vue` suffix (for example, `AboutSection.vue`).

@@ -38,7 +38,7 @@ function openDirections(event, title) {
             >
               {{ link.label }}
             </button>
-            <a v-else class="festival-map__link" :href="link.href" target="_blank">
+            <a v-else class="festival-map__link" :href="link.href" target="_blank" rel="noopener noreferrer">
               {{ link.label }}
             </a>
           </template>

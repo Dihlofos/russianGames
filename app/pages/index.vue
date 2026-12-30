@@ -6,6 +6,7 @@ import HeroSection from '~/components/sections/HeroSection.vue'
 import LocationsSection from '~/components/sections/LocationsSection.vue'
 import MapSection from '~/components/sections/MapSection.vue'
 import MoreSection from '~/components/sections/MoreSection.vue'
+import OrganizersSection from '~/components/sections/OrganizersSection.vue'
 import RelaySection from '~/components/sections/RelaySection.vue'
 import StageProgramSection from '~/components/sections/StageProgramSection.vue'
 import { useLocaleData } from '~/composables/useLocale'
@@ -23,7 +24,7 @@ const pageData = computed(() => localeData.value.pages.index)
     <BogatyrSection :bogatyr="pageData.bogatyr" />
     <RelaySection :relay="pageData.relay" />
     <MoreSection :more="pageData.more" />
-    <PartnersSection v-bind="pageData.partners" :organizers="pageData.hero.logos" />
+    <OrganizersSection v-bind="pageData.organizers" />
     <FaqSection v-bind="pageData.faq" />
   </main>
 </template>

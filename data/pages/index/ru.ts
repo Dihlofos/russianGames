@@ -256,10 +256,14 @@ export default {
       items: ['Русские пироги', 'Полевая кухня', 'Леденцы', 'Горячий сбитень'],
     },
   },
-  partners: {
-    title: 'Партнёры',
-    organizersTitle: 'Организаторы фестиваля',
-    logos: [],
+  organizers: {
+    title: 'Организаторы фестиваля',
+    logos: [
+      { src: '/images/logos/major-white.svg', alt: 'Проект Мэра Москвы', href: 'https://www.mos.ru/', width: 51, height: 25 },
+      { src: '/images/logos/winter-white.svg', alt: 'Зима в Москве', href: 'https://zima.mos.ru/', width: 61, height: 24 },
+      { src: '/images/logos/dep-white.svg', alt: 'Департамент спорта города Москвы', href: 'https://www.mos.ru/moskomsport/', width: 72, height: 25 },
+      { src: '/images/logos/mossport-white.svg', alt: 'Московский спорт', href: 'https://sport.mos.ru/', width: 79, height: 24 },
+    ],
   },
   faq: {
     title: 'Вопросы и ответы',
