@@ -36,16 +36,25 @@ defineProps({ hero: { type: Object, required: true } })
           </p>
         </div>
         <div class="hero__entry">
-          <a
-            v-if="hero.registration.href"
-            class="hero__action"
-            :href="hero.registration.href"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {{ hero.registration.label }}
-          </a>
-          <button v-else class="hero__action" type="button" disabled>{{ hero.registration.label }}</button>
+          <div class="hero__actions">
+            <a
+              v-if="hero.registration.href"
+              class="hero__action"
+              :href="hero.registration.href"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ hero.registration.label }}
+            </a>
+            <button v-else class="hero__action" type="button" disabled>{{ hero.registration.label }}</button>
+            <a
+              v-anchor="{ offset: 90 }"
+              class="hero__action hero__action--workshops"
+              :href="hero.workshops.href"
+            >
+              {{ hero.workshops.label }}
+            </a>
+          </div>
           <div class="hero__terms"><span>{{ hero.admission }}</span><span>{{ hero.age }}</span></div>
         </div>
       </div>
@@ -132,7 +141,7 @@ defineProps({ hero: { type: Object, required: true } })
 .hero__details {
   display: flex;
   flex-direction: column;
-  gap: 3.8rem;
+  gap: 1.6rem;
   padding-top: 6.9rem;
   font-family: $xmind;
   font-style: italic;
@@ -143,6 +152,7 @@ defineProps({ hero: { type: Object, required: true } })
   }
 }
 .hero__venue {
+  max-width: 26rem;
   margin-inline-start: 1.8rem;
   font-size: 2rem;
   font-weight: 700;
@@ -167,11 +177,15 @@ defineProps({ hero: { type: Object, required: true } })
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  max-width: 79.3rem;
+  max-width: 82rem;
   gap: 2rem;
   margin-top: 0.7rem;
-  @media (max-width: $mobile) {
+  @media (max-width: $tablet) {
+    max-width: 72%;
     flex-direction: column;
+  }
+  @media (max-width: $mobile) {
+    max-width: none;
     margin-top: 2rem;
   }
 }
@@ -198,16 +212,24 @@ defineProps({ hero: { type: Object, required: true } })
   }
 }
 .hero__entry {
-  width: 25.8rem;
+  width: 43rem;
   max-width: 100%;
+}
+.hero__actions {
+  display: flex;
+  gap: 1.2rem;
+  @media (max-width: $mobile) {
+    flex-direction: column;
+  }
 }
 .hero__action {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
+  flex: 1;
   min-height: 5.7rem;
-  padding: 1.6rem 2.8rem;
+  padding: 0.8rem 1rem;
+  text-align: center;
   border: 0;
   border-radius: 1.3rem;
   background: $yellow-200;
@@ -215,6 +237,17 @@ defineProps({ hero: { type: Object, required: true } })
   font: 700 1.6rem/1.1 $finlandica-text;
   text-transform: uppercase;
   text-decoration: none;
+  @media (max-width: $mobile) {
+    flex: auto;
+  }
+}
+.hero__action--workshops {
+  border: 0.2rem solid $white;
+  background: transparent;
+  &:hover,
+  &:focus-visible {
+    background: rgba($white, 0.15);
+  }
 }
 .hero__terms {
   display: flex;

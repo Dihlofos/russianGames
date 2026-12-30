@@ -2,13 +2,14 @@ export default {
   hero: {
     title: 'Русские игры',
     description: 'Фестиваль традиционных русских игр и состязаний',
-    venue: 'БСА «Лужники»',
+    venue: 'Большая спортивная арена «Лужники»',
     date: '30 января',
     year: '2027',
     dateISO: '2027-01-30',
     admission: 'Бесплатно',
     age: '6+',
-    registration: { label: 'Регистрация', href: '' },
+    registration: { label: 'Регистрация на фестиваль', href: '' },
+    workshops: { label: 'Регистрация на мастер-классы', href: '#crafts' },
     portal: { prefix: 'Больше спорта на', label: 'sport.mos.ru', href: 'https://sport.mos.ru/' },
     images: {
       background: '/images/hero/bg.jpg',

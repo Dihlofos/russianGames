@@ -27,7 +27,7 @@ defineProps({ relay: { type: Object, required: true } })
       </ul>
 
       <div class="relay__crafts">
-        <h2 class="relay__title relay__title--crafts">{{ relay.crafts.title }}</h2>
+        <h2 id="crafts" class="relay__title relay__title--crafts">{{ relay.crafts.title }}</h2>
         <ul class="relay__crafts-list" role="list">
           <li v-for="craft in relay.crafts.items" :key="craft.title" class="relay__craft">
             <h3 class="relay__craft-title">{{ craft.title }}</h3>
