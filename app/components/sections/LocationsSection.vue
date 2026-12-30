@@ -214,7 +214,7 @@ defineProps({ locations: { type: Object, required: true } })
   }
 
   @media (max-width: $mobile) {
-    width: 6.8rem;
+    width: 4.8rem;
   }
 }
 
@@ -259,10 +259,11 @@ defineProps({ locations: { type: Object, required: true } })
 
 .locations__description {
   margin: 0;
+  white-space: pre-line;
   font: 600 2rem/1.1 $finlandica-text;
 
   @media (max-width: $mobile) {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     line-height: 1.2;
   }
 }

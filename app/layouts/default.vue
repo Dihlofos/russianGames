@@ -1,5 +1,9 @@
 <script setup>
 import { useLocaleData } from '~/composables/useLocale'
+import { useModalProvider } from '~/composables/useModal'
+import DirectionModal from '~/components/shared/DirectionModal.vue'
+
+useModalProvider()
 
 const localeData = useLocaleData()
 const common = computed(() => localeData.value.common)
@@ -11,6 +15,7 @@ const common = computed(() => localeData.value.common)
     <slot />
     <Footer :footer-data="common.footer" :docs="common.docs" />
     <CookieModal :ui="common.ui" :privacy-policy="common.docs.privacyPolicy" />
+    <DirectionModal />
   </div>
 </template>
 

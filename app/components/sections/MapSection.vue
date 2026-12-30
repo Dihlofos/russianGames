@@ -1,8 +1,19 @@
 <script setup>
 import Container from '~/components/ui/Container.vue'
 import Image from '~/components/ui/Image.vue'
+import { useModal } from '~/composables/useModal'
 
-defineProps({ map: { type: Object, required: true } })
+const props = defineProps({ map: { type: Object, required: true } })
+const modal = useModal()
+
+function openDirections(event, title) {
+  const { venue, address, directions } = props.map
+  modal.open({
+    title,
+    address: `${venue}, ${address}`,
+    sections: directions,
+  }, event.currentTarget)
+}
 </script>
 
 <template>
@@ -17,9 +28,20 @@ defineProps({ map: { type: Object, required: true } })
         <h2 id="map-title" class="festival-map__title">{{ map.title }}</h2>
         <p class="festival-map__address">{{ map.venue }}<br />{{ map.address }}</p>
         <div class="festival-map__links">
-          <a v-for="link in map.links" :key="link.label" class="festival-map__link" :href="link.href" target="_blank">
-            {{ link.label }}
-          </a>
+          <template v-for="link in map.links" :key="link.label">
+            <button
+              v-if="link.action === 'directions'"
+              type="button"
+              class="festival-map__link"
+              aria-haspopup="dialog"
+              @click="openDirections($event, link.label)"
+            >
+              {{ link.label }}
+            </button>
+            <a v-else class="festival-map__link" :href="link.href" target="_blank">
+              {{ link.label }}
+            </a>
+          </template>
         </div>
 
         <div class="festival-map__layout">
@@ -139,6 +161,8 @@ defineProps({ map: { type: Object, required: true } })
 }
 
 .festival-map__link {
+  border: 0;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   padding: 1rem 2.2rem;
